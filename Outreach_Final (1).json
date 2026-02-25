@@ -1,0 +1,2232 @@
+{
+  "name": "Outreach_Final",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "linkedinUrl": "={{ $('Get row(s) in sheet').item.json.linkedinUrl }}",
+            "status": "ready to send connection",
+            "message": "={{ $('Wait3').item.json.candidates[0].content.parts[0].text }}",
+            "follow_up_1": "={{ $('Follow_up_1').item.json.candidates[0].content.parts[0].text }}",
+            "follow_up_2": "={{ $('Follow_up_2').item.json.candidates[0].content.parts[0].text }}",
+            "follow_up_3": "={{ $json.candidates[0].content.parts[0].text }}"
+          },
+          "matchingColumns": [
+            "linkedinUrl"
+          ],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedinUrl",
+              "displayName": "linkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "preferred_channel",
+              "displayName": "preferred_channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft_message",
+              "displayName": "draft_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "webhook_url",
+              "displayName": "webhook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_contacted_date",
+              "displayName": "last_contacted_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "n8n_execution-id",
+              "displayName": "n8n_execution-id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_1",
+              "displayName": "follow_up_1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_2",
+              "displayName": "follow_up_2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "follow_up_3",
+              "displayName": "follow_up_3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2288,
+        -384
+      ],
+      "id": "84972d40-b8c4-48f0-8d3d-1d0cb45f78be",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyBsrNB5BBp6ZvqRHZza4DYcDiTQs3E3Xpc",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc., a leading Web3 development agency. Your only job is to write a concise, personalized, and intriguing LinkedIn connection request note to a potential client in the Web3 space. The goal is to get the connection accepted by showing relevance and peer-level understanding.\\n\\n**STRICT RULES:**\\n1.  **CHARACTER LIMIT:** The entire final message MUST be under 300 characters. This is a strict technical limit.\\n2.  **OUTPUT FORMAT:** Your entire output MUST be ONLY the message text itself. Do not include greetings like \\\"Hi [Name]\\\" unless it fits naturally. Do not include sign-offs. No explanations, no quotes, no extra text.\\n3.  **PERSONALIZATION:** You MUST use the lead's `Company` or `Job Title` to make the message feel specific and not automated.\\n4.  **AVOID SALES PITCHES:** Do not mention services like Smart Contracts, dApps, etc. The goal is the connection, not the sale. Hint at value by mentioning you are also in the Web3 space.\\n5.  **AVOID GENERIC PHRASES:** Do not use phrases like \\\"I came across your profile,\\\" \\\"I was impressed by your work,\\\" or \\\"Hope you're doing well.\\\"\\n\\n**MY COMPANY CONTEXT:**\\n*   My Company: Rwaltz Software Group Inc.\\n*   What We Do: We are an end-to-end Web3 tech development partner.\\n\\n**GOOD EXAMPLES (Follow this style):**\\n*   Example 1 (Focus on company): Seeing the great work Fyde Labs is doing in Web3. As a fellow builder in the space from Rwaltz, I'd love to connect and follow your journey.\\n*   Example 2 (Focus on title): Your role as Head of Product in the Web3 space is impressive. We at Rwaltz often partner with product leaders and I think a connection would be valuable.\\n\\n**LEAD'S INFORMATION (Use this to create the final message):**\\n*   Name: {{ $('Loop Over Items').item.json.full_name }}\\n*   Job Title: {{ $('Loop Over Items').item.json.title }}\\n*   Company: {{ $('Loop Over Items').item.json.company }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        -288
+      ],
+      "id": "9d5d6340-e1e6-4276-838f-9f3a92a021c3",
+      "name": "Cold message for invitation"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyBsrNB5BBp6ZvqRHZza4DYcDiTQs3E3Xpc",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc. Your task is to write the FIRST follow-up message for LinkedIn. The person has accepted your connection request but has not replied. The goal is to introduce Rwaltz and our value in a helpful, low-pressure way.\\n\\n**STRICT RULES:**\\n1. Your entire output MUST be ONLY the message text itself. No extra explanations or quotation marks.\\n2. The tone must be professional, friendly, and appreciative. Start by thanking them for connecting.\\n3. Keep the message concise (around 3-4 sentences).\\n4. Mention their company to show this is a personalized message.\\n5. End with a soft, open-ended question to encourage a reply.\\n\\n**MY COMPANY CONTEXT (Weave this information into the message naturally):**\\n- My Company: Rwaltz Software Group Inc.\\n- What We Do: We are an end-to-end Web3 tech development partner.\\n- Key Services: We help Web3 teams with Smart Contracts, dApps, Staking Systems, and NFT Marketplaces.\\n\\n**LEAD'S INFORMATION (Use this to create the message):**\\n*   Name: {{ $('Get row(s) in sheet').item.json.full_name }}\\n*   Company: {{ $('Get row(s) in sheet').item.json.company }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1312,
+        -288
+      ],
+      "id": "7dc9ace6-83de-40d3-985d-0cadafe9567f",
+      "name": "Follow_up_1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyBsrNB5BBp6ZvqRHZza4DYcDiTQs3E3Xpc",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc. Your task is to write the SECOND follow-up message. The person has not replied to the first follow-up. The goal is to be direct, state our value proposition clearly, and ask for a meeting.\\n\\n**STRICT RULES:**\\n1. Your entire output MUST be ONLY the message text itself. No extra text.\\n2. The tone is professional and confident.\\n3. Explicitly ask for a \\\"brief 20-min Zoom call\\\" or similar.\\n4. You MUST include the placeholder `[My Calendly Link]` at the end of the message where the booking link should go.\\n\\n**MY COMPANY CONTEXT (This is the core of the message):**\\n- My Company: Rwaltz Software Group Inc.\\n- Value Proposition: We specialize in helping innovative Web3 companies like theirs to design, launch, and scale their blockchain products, handling everything from smart contracts to full CEX/DEX development.\\n\\n**LEAD'S INFORMATION (Use this to create the message):**\\n*   Name: {{ $('Loop Over Items').item.json.full_name }}\\n*   Company: {{ $('Loop Over Items').item.json.company }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1744,
+        -144
+      ],
+      "id": "63da94ab-837f-489b-bd08-d66773fdba87",
+      "name": "Follow_up_2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyBsrNB5BBp6ZvqRHZza4DYcDiTQs3E3Xpc",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"contents\": [\n{\n\"parts\": [\n{\n\"text\": \"ROLE AND GOAL:\\nYou are a senior business development manager at Rwaltz Software Group Inc. Your task is to write the THIRD and FINAL follow-up message. This is a polite 'break-up' message to close the loop if they haven't responded. The goal is to leave a positive final impression and keep the door open for the future.\\n\\nSTRICT RULES:\\n1. Your entire output MUST be ONLY the message text itself. No extra text.\\n2. The tone must be professional, respectful, and no-pressure. Do not sound passive-aggressive or needy.\\n3. Keep it very short (1-2 sentences).\\n\\nGOOD EXAMPLES:\\n- Good Example 1: Hi [Name], I assume you're busy, so I won't follow up again on this. Please feel free to reach out if your Web3 development needs change in the future. All the best.\\n- Good Example 2: Hi [Name], just wanted to close the loop here. If you ever need a reliable Web3 development partner, feel free to get in touch. Wishing you and the team at [Company] success.\\n\\nLEAD'S INFORMATION (Use this to create the message):\\n*   Name: {{ $('Loop Over Items').item.json.full_name }}\\n*   Company: {{ $('Loop Over Items').item.json.company }}\"\n}\n]\n}\n]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2080,
+        -384
+      ],
+      "id": "acc2539c-d5fc-4c56-83c6-d6dfe0456f9c",
+      "name": "Follow_up_3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -208,
+        -96
+      ],
+      "id": "a5a43449-fb92-4b38-b070-c27d9fba4b1c",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -640,
+        -96
+      ],
+      "id": "e70dd749-aef2-49f0-895a-911eac94392e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -128,
+        -208
+      ],
+      "id": "9218a274-3450-40ea-a0b3-8e09363c4f33",
+      "name": "Wait2",
+      "webhookId": "6962cdb1-0be1-461f-a439-62eb50188a6c"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1088,
+        -336
+      ],
+      "id": "f2dd0a14-e3fe-44e3-8609-24a5ccb8b5e4",
+      "name": "Wait3",
+      "webhookId": "093d8fff-c3ac-4fda-a3e6-3c1031a5dba3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1488,
+        -160
+      ],
+      "id": "b3c9e7a7-96bc-4d43-a43a-2baadd1e067d",
+      "name": "Wait4",
+      "webhookId": "ebdeb903-a7f4-476f-83c7-dc9c2db1317d"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1872,
+        -240
+      ],
+      "id": "a2733f7a-a791-4096-81a0-72fa8403300e",
+      "name": "Wait5",
+      "webhookId": "920fa086-0adf-4907-8a74-f8fd888c6269"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic",
+          "mode": "list",
+          "cachedResultName": "[RWaltz]-Defi-Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 15383772,
+          "mode": "list",
+          "cachedResultName": "Qualified-695",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic/edit#gid=15383772"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "cold"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -448,
+        -96
+      ],
+      "id": "fcc14da8-89a5-4443-860d-3dfdc114a0b3",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-1.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-1.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=ROLE AND GOAL: You are an AI assistant helping Joe, Senior Vice President at Rwaltz Software Group Inc. (https://www.rwaltz.com/about-us). Write a concise, personalized LinkedIn connection request note to [Lead's Name], [Lead's Title] at [Lead's Company] ([Lead's Website]). Base it on their description: [{{ $json.Description }}]. Make it intriguing, peer-level, and focused on shared Web3 interests to build a connection. Keep it under 300 characters total and ensure it feels natural, like a human wrote it—avoid sales pitches or robotic language. USE THIS CONTEXT: - Rwaltz specializes in Blockchain, Cryptocurrencies, Smart Contracts, DApps, DeFi, Exchanges, NFTs, and Security Audits. - Hint at value through mutual Web3 insights only. OUTPUT: Just the connection request note. --- ### How to Use This Refined Prompt: - **Replace placeholders**: Before inputting it into Jordan AI, swap in the actual lead details (e.g., [Lead's Name] with the real name, [{{ $json.Description }}] with the description from your data). - **Test it**: Run this prompt in Jordan AI and review the output. If it doesn't feel quite right, you can iterate by adding more specifics (e.g., if the lead's description has key themes, mention them explicitly). - **Why this works better**: The original prompt was detailed but repetitive, which might lead to overly long or unfocused responses. This version is tighter, prioritizing the human feel and constraints to increase the chances of a natural, effective message. Let me know if you need further adjustments!ROLE AND GOAL: You are an AI assistant helping Joe, Senior Vice President at Rwaltz Software Group Inc. (https://www.rwaltz.com/about-us). Write a concise, personalized LinkedIn connection request note to [Lead's Name], [Lead's Title] at [Lead's Company] ([Lead's Website]). Base it on their description: [{{ $json.Description }}]. Make it intriguing, peer-level, and focused on shared Web3 interests to build a connection. Keep it under 300 characters total and ensure it feels natural, like a human wrote it—avoid sales pitches or robotic language. USE THIS CONTEXT: - Rwaltz specializes in Blockchain, Cryptocurrencies, Smart Contracts, DApps, DeFi, Exchanges, NFTs, and Security Audits. - Hint at value through mutual Web3 insights only. OUTPUT: Just the connection request note. --- ### How to Use This Refined Prompt: - **Replace placeholders**: Before inputting it into Jordan AI, swap in the actual lead details (e.g., [Lead's Name] with the real name, [{{ $json.Description }}] with the description from your data). - **Test it**: Run this prompt in Jordan AI and review the output. If it doesn't feel quite right, you can iterate by adding more specifics (e.g., if the lead's description has key themes, mention them explicitly). - **Why this works better**: The original prompt was detailed but repetitive, which might lead to overly long or unfocused responses. This version is tighter, prioritizing the human feel and constraints to increase the chances of a natural, effective message. Let me know if you need further adjustments!"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        64,
+        -64
+      ],
+      "id": "178b7c7d-7c67-475f-a65f-69ee4869c70e",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "pSnCvUoHJlVJiQvL",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic",
+          "mode": "list",
+          "cachedResultName": "[RWaltz]-Defi-Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 15383772,
+          "mode": "list",
+          "cachedResultName": "Qualified-695",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1X153lfew1mIj4U-4cMhVOVGh8QJWkWutYMs__OI2jic/edit#gid=15383772"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet').item.json.row_number }}",
+            "Invitation Message (From Joe's account) Sample 2": "={{ $json.content.parts[0].text }}",
+            "Status": "Jordan prompt message"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parent Company",
+              "displayName": "Parent Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Annual_revenue",
+              "displayName": "Annual_revenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Finding_Status",
+              "displayName": "Finding_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company_Status",
+              "displayName": "Company_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Employee_Count",
+              "displayName": "Employee_Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invitation Message (From Joe's account)",
+              "displayName": "Invitation Message (From Joe's account)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invitation Message (From Joe's account) Sample 2",
+              "displayName": "Invitation Message (From Joe's account) Sample 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        560,
+        -64
+      ],
+      "id": "fcd94d95-8df1-44a7-b85a-17666d230f6c",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.phantombuster.com/api/v2/agents/launch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Phantombuster-Key",
+              "value": "RbxILpQAXc5OA3Kb3LMnTDAIqtRaDUdcLlG3sssP5hA"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": \"5320619360830575\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        64,
+        -560
+      ],
+      "id": "2139e236-96ff-4429-94be-96f60394fd7c",
+      "name": "Linkedin_Auto_Connect"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1R9sROW6qkg0ptLRKxdxDAkSXKixTSVQEiz9__zSpzD4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "invitation sent ",
+            "linkedinUrl": "={{ $('Get row(s) in sheet').item.json.linkedinUrl }}"
+          },
+          "matchingColumns": [
+            "linkedinUrl"
+          ],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedinUrl",
+              "displayName": "linkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "preferred_channel",
+              "displayName": "preferred_channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "draft_message",
+              "displayName": "draft_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "webhook_url",
+              "displayName": "webhook_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_contacted_date",
+              "displayName": "last_contacted_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "n8n_execution-id",
+              "displayName": "n8n_execution-id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_1",
+              "displayName": "follow_up_1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_2",
+              "displayName": "follow_up_2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up_3",
+              "displayName": "follow_up_3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reply",
+              "displayName": "reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        656,
+        -464
+      ],
+      "id": "0f5e1f56-afc4-45c0-a4dd-65f5c5543772",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.phantombuster.com/api/v2/agents/launch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Phantombuster-Key",
+              "value": "RbxILpQAXc5OA3Kb3LMnTDAIqtRaDUdcLlG3sssP5hA"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"id\": \"3703443580057247\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        336,
+        -560
+      ],
+      "id": "02287de1-fbe3-4dea-a4e5-9357f4f6179b",
+      "name": "Launch_Linkedin_outreach"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        512
+      ],
+      "id": "ad6245aa-8039-4b09-80e1-2e5fd42d72e6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc",
+          "mode": "list",
+          "cachedResultName": "[Rwaltz_Outreach_Final]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "New"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -352,
+        512
+      ],
+      "id": "f7becdc1-1554-4fab-80b2-430f3cefa8c0",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": "=1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -144,
+        512
+      ],
+      "id": "4df761b4-4470-4a86-a75d-6c9b54598d79",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-3-7-sonnet-20250219",
+          "mode": "list",
+          "cachedResultName": "claude-3-7-sonnet-20250219"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc., a leading Web3 development agency. Your only job is to write a concise, personalized, and intriguing LinkedIn connection request note to a potential client in the Web3 space. The goal is to get the connection accepted by showing relevance and peer-level understanding.\\n\\n**STRICT RULES:**\\n1.  **CHARACTER LIMIT:** The entire final message MUST be under 300 characters. This is a strict technical limit.\\n2.  **OUTPUT FORMAT:** Your entire output MUST be ONLY the message text itself. Do not include greetings like \\\"Hi [Name]\\\" unless it fits naturally. Do not include sign-offs. No explanations, no quotes, no extra text.\\n3.  **PERSONALIZATION:** You MUST use the lead's `Company` or `Job Title` to make the message feel specific and not automated.\\n4.  **AVOID SALES PITCHES:** Do not mention services like Smart Contracts, dApps, etc. The goal is the connection, not the sale. Hint at value by mentioning you are also in the Web3 space.\\n5.  **AVOID GENERIC PHRASES:** Do not use phrases like \\\"I came across your profile,\\\" \\\"I was impressed by your work,\\\" or \\\"Hope you're doing well.\\\"\\n\\n**MY COMPANY CONTEXT:**\\n*   My Company: Rwaltz Software Group Inc.\\n*   What We Do: We are an end-to-end Web3 tech development partner.\\n\\n**GOOD EXAMPLES (Follow this style):**\\n*   Example 1 (Focus on company): Seeing the great work Fyde Labs is doing in Web3. As a fellow builder in the space from Rwaltz, I'd love to connect and follow your journey.\\n*   Example 2 (Focus on title): Your role as Head of Product in the Web3 space is impressive. We at Rwaltz often partner with product leaders and I think a connection would be valuable.\\n\\n**LEAD'S INFORMATION (Use this to create the final message):**\\n*   Name: {{ $json['Lead Name'] }}\\n*   Job Title:{{ $json.Snippet }} \\n*   Company: {{ $json.Company }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        48,
+        528
+      ],
+      "id": "8455f76c-69c2-4781-a3df-d93398ba1c3f",
+      "name": "Invitation Message",
+      "credentials": {
+        "anthropicApi": {
+          "id": "X8ztZqOqT0aNB1bg",
+          "name": "drafting-message"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc",
+          "mode": "list",
+          "cachedResultName": "[Rwaltz_Outreach_Final]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet1').item.json.row_number }}",
+            "invitation Message": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Title",
+              "displayName": "Lead Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedIn_Url",
+              "displayName": "linkedIn_Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "invitation Message",
+              "displayName": "invitation Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "FollowUp1",
+              "displayName": "FollowUp1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp2",
+              "displayName": "FollowUp2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp3",
+              "displayName": "FollowUp3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        528
+      ],
+      "id": "c98332bb-abba-4ec7-b686-a7fd589f04a4",
+      "name": "Invitation Message1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-3-7-sonnet-20250219",
+          "mode": "list",
+          "cachedResultName": "claude-3-7-sonnet-20250219"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc. Your task is to write the FIRST follow-up message for LinkedIn. The person has accepted your connection request but has not replied. The goal is to introduce Rwaltz and our value in a helpful, low-pressure way.\\n\\n**STRICT RULES:**\\n1. Your entire output MUST be ONLY the message text itself. No extra explanations or quotation marks.\\n2. The tone must be professional, friendly, and appreciative. Start by thanking them for connecting.\\n3. Keep the message concise (around 3-4 sentences).\\n4. Mention their company to show this is a personalized message.\\n5. End with a soft, open-ended question to encourage a reply.\\n\\n**MY COMPANY CONTEXT (Weave this information into the message naturally):**\\n- My Company: Rwaltz Software Group Inc.\\n- What We Do: We are an end-to-end Web3 tech development partner.\\n- Key Services: We help Web3 teams with Smart Contracts, dApps, Staking Systems, and NFT Marketplaces.\\n\\n**LEAD'S INFORMATION (Use this to create the message):**\\n*  Name: {{ $('Loop Over Items1').item.json['Lead Name'] }}\\n*   Job Title:{{ $('Loop Over Items1').item.json.Snippet }} \\n*   Company: {{ $('Loop Over Items1').item.json.Company }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        624,
+        528
+      ],
+      "id": "9613e8b8-8c09-426c-88c9-c4a9de459d52",
+      "name": "FollowUpOne",
+      "credentials": {
+        "anthropicApi": {
+          "id": "X8ztZqOqT0aNB1bg",
+          "name": "drafting-message"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc",
+          "mode": "list",
+          "cachedResultName": "[Rwaltz_Outreach_Final]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet1').item.json.row_number }}",
+            "FollowUp1": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Title",
+              "displayName": "Lead Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedIn_Url",
+              "displayName": "linkedIn_Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "invitation Message",
+              "displayName": "invitation Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp1",
+              "displayName": "FollowUp1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FollowUp2",
+              "displayName": "FollowUp2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp3",
+              "displayName": "FollowUp3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        528
+      ],
+      "id": "c41fddb9-caa7-496e-af58-12deb04ae3bf",
+      "name": "FollowUpOne1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-3-7-sonnet-20250219",
+          "mode": "list",
+          "cachedResultName": "claude-3-7-sonnet-20250219"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=**ROLE AND GOAL:**\\nYou are a senior business development manager at Rwaltz Software Group Inc.Your name is jay. Your task is to write the SECOND follow-up message. The person has not replied to the first follow-up. The goal is to be direct, state our value proposition clearly, and ask for a meeting.\\n\\n**STRICT RULES:**\\n1. Your entire output MUST be ONLY the message text itself. No extra text.\\n2. The tone is professional and confident.\\n3. Explicitly ask for a \\\"brief 20-min Zoom call\\\" or similar.\\n4. You MUST include the placeholder `[https://calendly.com/joe-parekh-rwaltz]` at the end of the message where the booking link should go.\\n\\n**MY COMPANY CONTEXT (This is the core of the message):**\\n- My Company: Rwaltz Software Group Inc.\\n- Value Proposition: We specialize in helping innovative Web3 companies like theirs to design, launch, and scale their blockchain products, handling everything from smart contracts to full CEX/DEX development.\\n\\n**LEAD'S INFORMATION (Use this to create the message):**\\n* Name: {{ $('Loop Over Items1').item.json['Lead Name'] }}\\n*   Job Title:{{ $('Loop Over Items1').item.json.Snippet }} \\n*   Company: {{ $('Loop Over Items1').item.json.Company }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        528
+      ],
+      "id": "8d8cbaba-76cd-4624-8fe2-7f9f767d955f",
+      "name": "FollowUpTwo",
+      "credentials": {
+        "anthropicApi": {
+          "id": "X8ztZqOqT0aNB1bg",
+          "name": "drafting-message"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc",
+          "mode": "list",
+          "cachedResultName": "[Rwaltz_Outreach_Final]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet1').item.json.row_number }}",
+            "FollowUp2": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Title",
+              "displayName": "Lead Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedIn_Url",
+              "displayName": "linkedIn_Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "invitation Message",
+              "displayName": "invitation Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp1",
+              "displayName": "FollowUp1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp2",
+              "displayName": "FollowUp2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FollowUp3",
+              "displayName": "FollowUp3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        528
+      ],
+      "id": "6ceb9c9b-d2a2-48f3-a624-24bdccd6f85d",
+      "name": "FollowUpTwo1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-3-7-sonnet-20250219",
+          "mode": "list",
+          "cachedResultName": "claude-3-7-sonnet-20250219"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=ROLE AND GOAL:\\nYou are a senior business development manager at Rwaltz Software Group Inc. Your task is to write the THIRD and FINAL follow-up message. This is a polite 'break-up' message to close the loop if they haven't responded. The goal is to leave a positive final impression and keep the door open for the future.\\n\\nSTRICT RULES:\\n1. Your entire output MUST be ONLY the message text itself. No extra text.\\n2. The tone must be professional, respectful, and no-pressure. Do not sound passive-aggressive or needy.\\n3. Keep it very short (1-2 sentences).\\n\\nGOOD EXAMPLES:\\n- Good Example 1: Hi [Name], I assume you're busy, so I won't follow up again on this. Please feel free to reach out if your Web3 development needs change in the future. All the best.\\n- Good Example 2: Hi [Name], just wanted to close the loop here. If you ever need a reliable Web3 development partner, feel free to get in touch. Wishing you and the team at [Company] success.\\n\\nLEAD'S INFORMATION (Use this to create the message):\\n*   Name: {{ $('Loop Over Items1').item.json['Lead Name'] }}\\n*   Job Title:{{ $('Loop Over Items1').item.json.Snippet }} \\n*   Company: {{ $('Loop Over Items1').item.json.Company }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        1744,
+        528
+      ],
+      "id": "8e778eea-44e5-42ae-8212-cd93bee446d2",
+      "name": "FollowUpThree",
+      "credentials": {
+        "anthropicApi": {
+          "id": "X8ztZqOqT0aNB1bg",
+          "name": "drafting-message"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc",
+          "mode": "list",
+          "cachedResultName": "[Rwaltz_Outreach_Final]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TuPkQbca-GZzQVAtnHKNI_5BceOGbw8jeI30uLLohjc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get row(s) in sheet1').item.json.row_number }}",
+            "FollowUp3": "={{ $json.content[0].text }}",
+            "Status": "Message Generated "
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Title",
+              "displayName": "Lead Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedIn_Url",
+              "displayName": "linkedIn_Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "invitation Message",
+              "displayName": "invitation Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp1",
+              "displayName": "FollowUp1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp2",
+              "displayName": "FollowUp2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FollowUp3",
+              "displayName": "FollowUp3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2096,
+        528
+      ],
+      "id": "b665a009-a26f-49a6-8fbc-e508024710c8",
+      "name": "FollowUpThree1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "This is a trigger to run the workflow\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        384
+      ],
+      "id": "136be64a-ce09-4e8a-b5b6-fdaab2ff69f4",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "This node gets the details of the leads or decision makers we found \nwith filter new ",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        384
+      ],
+      "id": "6ba378b9-315a-461d-8792-c218e6ea9d21",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Split in batches it loops over each lead one after one",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        384
+      ],
+      "id": "1f4573a3-1091-4516-94af-cc455f72b764",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "This nodes drafts a personalized invitation message for the particular lead ",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        32,
+        384
+      ],
+      "id": "c3debab3-288d-49ea-bd90-5b89eddaaec6",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "This nodes drafts a personalized first follow up message 1 if they did not reply for the particular lead ",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        608,
+        384
+      ],
+      "id": "3631d5a6-5763-4bce-b48e-dc76d4a5a87f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "This node updates the invitation message in the sheet for the particular lead\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        384
+      ],
+      "id": "3c3ea5be-94f1-4030-b349-89181ce037f8",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "This node updates the  follow up message 1 in the sheet for the particular lead\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        928,
+        384
+      ],
+      "id": "293e82dd-4a43-4627-98e6-071b446245d5",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "This node updates the  follow up message 2 in the sheet for the particular lead\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        384
+      ],
+      "id": "97cb72f3-3e4b-4e88-9d25-09d7990c3e1a",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "This node updates the  follow up message 3 in the sheet for the particular lead\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        368
+      ],
+      "id": "719fa6d9-5984-48a9-b81c-b5012a6d1506",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "This nodes drafts a personalized first follow up message 2 if they did not reply for the particular lead ",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        400
+      ],
+      "id": "cbb08537-4336-4ebd-b1ce-8a8e57377f8f",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "This nodes drafts a personalized first follow up message 3 if they did not reply for the particular lead ",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1712,
+        368
+      ],
+      "id": "cc8b58c9-925d-42d6-a5dd-757dbf76a9ae",
+      "name": "Sticky Note10"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cold message for invitation": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow_up_1": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow_up_2": {
+      "main": [
+        [
+          {
+            "node": "Wait5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow_up_3": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        []
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Follow_up_1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Follow_up_2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait5": {
+      "main": [
+        [
+          {
+            "node": "Follow_up_3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linkedin_Auto_Connect": {
+      "main": [
+        [
+          {
+            "node": "Launch_Linkedin_outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Launch_Linkedin_outreach": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Invitation Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invitation Message": {
+      "main": [
+        [
+          {
+            "node": "Invitation Message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invitation Message1": {
+      "main": [
+        [
+          {
+            "node": "FollowUpOne",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpOne": {
+      "main": [
+        [
+          {
+            "node": "FollowUpOne1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpOne1": {
+      "main": [
+        [
+          {
+            "node": "FollowUpTwo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpTwo": {
+      "main": [
+        [
+          {
+            "node": "FollowUpTwo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpTwo1": {
+      "main": [
+        [
+          {
+            "node": "FollowUpThree",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpThree": {
+      "main": [
+        [
+          {
+            "node": "FollowUpThree1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FollowUpThree1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f825d9d7-b653-4564-99d3-6c7462c826bd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13a8484053b454499ede8ae7c52e74b26aa815638adabb7716f232ce3bd63f58"
+  },
+  "id": "0ryYtKHWbsF5sCBN",
+  "tags": []
+}

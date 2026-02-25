@@ -1,0 +1,860 @@
+{
+  "name": "RWaltz_LinkedinURLsCompany_Finding",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        0
+      ],
+      "id": "b4e07e6f-e32b-479a-b842-aca664bc5a64",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        0
+      ],
+      "id": "44928663-ba07-4ee2-91fe-c98186fc1275",
+      "name": "Wait",
+      "webhookId": "1730e3d3-ef42-4f2a-984b-0f574b60d356"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        736,
+        0
+      ],
+      "id": "1c7696da-3bc2-49f3-a936-9a2fa13ac0be",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "content": "This is a trigger to run the workflow\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        -192
+      ],
+      "id": "d71bd3b7-f8b6-471b-b50f-01beba014dcc",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "This is the main sheet we can the company names according to the filter we set from this sheet\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -176
+      ],
+      "id": "0c73e76d-75a3-49ce-bd72-b32a8c564675",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "This is the sheet we save the list of companies we got from the previous node and save into a temporary sheet\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        -176
+      ],
+      "id": "52c6220f-600a-40c6-bfcf-ce06abae6e30",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "This node is to launch the phantom which we already configured to get the company linkedin pages by the company name \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -176
+      ],
+      "id": "d6cdf004-ad73-49a0-81ec-4491933262b2",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "This is a wait node to run the previous node \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -176
+      ],
+      "id": "0acddf73-6365-4555-8dba-1b580c85b50f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "This is the node where we get the output of the previous node of the phantom which we ran \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        512,
+        -176
+      ],
+      "id": "25415b0e-4c19-423f-b897-7637fab07c05",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "Split in Batches it takes each item \n",
+        "height": 336,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        -176
+      ],
+      "id": "70890b64-a879-4dd2-aca3-b1162dda5d78",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "In this node we will take the company linkedIn url and update into the main sheet to the particular company name it will update the company url\n",
+        "height": 336,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -176
+      ],
+      "id": "281b2658-1a87-44f0-8e11-70e23975a604",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "agentId": "4157958935023110",
+        "jsonParameters": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.phantombuster",
+      "typeVersion": 1,
+      "position": [
+        144,
+        0
+      ],
+      "id": "23e986e8-f194-4ca9-a1cf-72a408a3f7c5",
+      "name": "Launch the finding linkedin company url pages",
+      "executeOnce": true,
+      "credentials": {
+        "phantombusterApi": {
+          "id": "Rpc2Ex2jcbD4uw22",
+          "name": "Phantombuster account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getOutput",
+        "agentId": "4157958935023110",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.phantombuster",
+      "typeVersion": 1,
+      "position": [
+        528,
+        0
+      ],
+      "id": "347ef73e-33a7-40ce-be16-a8a643297413",
+      "name": "Output of the previous linkedin company url",
+      "credentials": {
+        "phantombusterApi": {
+          "id": "Rpc2Ex2jcbD4uw22",
+          "name": "Phantombuster account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1pF4i72Se63hdr9wJS-49feyfuipnNjC2WW7KFRoGZkY",
+          "mode": "list",
+          "cachedResultName": "RWaltz_Company_Linkedin_Urls_Finding_Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pF4i72Se63hdr9wJS-49feyfuipnNjC2WW7KFRoGZkY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pF4i72Se63hdr9wJS-49feyfuipnNjC2WW7KFRoGZkY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "company/product": "={{ $json['Company/product'] }}"
+          },
+          "matchingColumns": [
+            "Company / Product Name"
+          ],
+          "schema": [
+            {
+              "id": "company/product",
+              "displayName": "company/product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "f4884ab3-5e07-4e89-8389-f2a38bea865f",
+      "name": "RWaltz_Company_Linkedin_Urls_Finding_Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Gemini Fetched Oct - 6"
+            },
+            {
+              "lookupColumn": "Qualification",
+              "lookupValue": "Qualified"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "be5bee0e-d63e-43e6-9f4f-54bbb2c88b6b",
+      "name": "[Master_Leads]-Rwaltz-Final",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('[Master_Leads]-Rwaltz-Final').item.json.row_number }}",
+            "company URL": "={{ $json.linkedinUrl }}",
+            "Description": "={{ $json.description }}",
+            "Title": "={{ $json.title }}",
+            "Company/product": "={{ $json.query }}"
+          },
+          "matchingColumns": [
+            "Company/product"
+          ],
+          "schema": [
+            {
+              "id": "Company/product",
+              "displayName": "Company/product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "operating_company",
+              "displayName": "operating_company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ComapanyStatus",
+              "displayName": "ComapanyStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LocationData",
+              "displayName": "LocationData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FoundedYear",
+              "displayName": "FoundedYear",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Employee_count",
+              "displayName": "Employee_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ReportedAnnualRevenue",
+              "displayName": "ReportedAnnualRevenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Revenue_Range",
+              "displayName": "Revenue_Range",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TotalFundingRaised",
+              "displayName": "TotalFundingRaised",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundType",
+              "displayName": "LastFundingRoundType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundDate",
+              "displayName": "LastFundingRoundDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundAmount",
+              "displayName": "LastFundingRoundAmount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LeadInvestors",
+              "displayName": "LeadInvestors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Valuation",
+              "displayName": "Valuation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FundingStage",
+              "displayName": "FundingStage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockchainWeb3Profile",
+              "displayName": "BlockchainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainNetworkUsed",
+              "displayName": "BlockChainNetworkUsed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Compititive Intelligence",
+              "displayName": "Compititive Intelligence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinancialData",
+              "displayName": "FinancialData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainWeb3Profile",
+              "displayName": "BlockChainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TechnologyStack",
+              "displayName": "TechnologyStack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MarketPresence",
+              "displayName": "MarketPresence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DecisionMakerSignals",
+              "displayName": "DecisionMakerSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BuyingSignals",
+              "displayName": "BuyingSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PainPointNeeds",
+              "displayName": "PainPointNeeds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "EnagagementRediness",
+              "displayName": "EnagagementRediness",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PotentialClient",
+              "displayName": "PotentialClient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinalQualification",
+              "displayName": "FinalQualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DataQuality",
+              "displayName": "DataQuality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qualification",
+              "displayName": "Qualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company URL",
+              "displayName": "company URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DecisionMakers",
+              "displayName": "DecisionMakers",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Connection Request Status",
+              "displayName": "Connection Request Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        944,
+        0
+      ],
+      "id": "2eae3913-9d80-4249-aa04-b33ce1a2493a",
+      "name": "[Master_Leads]-Rwaltz-Final1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Output of the previous linkedin company url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Launch the finding linkedin company url pages": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output of the previous linkedin company url": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RWaltz_Company_Linkedin_Urls_Finding_Sheet": {
+      "main": [
+        [
+          {
+            "node": "Launch the finding linkedin company url pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final": {
+      "main": [
+        [
+          {
+            "node": "RWaltz_Company_Linkedin_Urls_Finding_Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5fe7b582-c332-426a-8b9f-62c5334a7795",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13a8484053b454499ede8ae7c52e74b26aa815638adabb7716f232ce3bd63f58"
+  },
+  "id": "dTsKyUndeglx31V9",
+  "tags": []
+}

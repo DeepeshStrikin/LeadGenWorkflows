@@ -1,0 +1,1825 @@
+{
+  "name": "Leads_Qualifying_Rwaltz_Final",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        400
+      ],
+      "id": "3e5a9e45-5d77-4180-9752-c7609208cba2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -448,
+        400
+      ],
+      "id": "3c991837-8704-4665-9cf6-5c1d23a98be8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-5-20250929",
+          "mode": "list",
+          "cachedResultName": "claude-sonnet-4-5-20250929"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=# Lead Qualification Prompt for RWaltz\n\n## Context\nRWaltz is a blockchain and Web3 development company specializing in:\n- Cryptocurrency Exchange Development\n- NFT Marketplace Development\n- Smart Contract Development\n- DeFi Solutions\n- Token Development\n- DApps Development\n- Blockchain Consulting\n- Web3 Integration\n\n## Task\nFor the entity \"{{ $json['Company / Product Name'] }}\" with website \"{{ $json.Website }}\", perform comprehensive research and provide structured qualification data. \n\nSearch comprehensively across all sources not limited to the listed ones: \n1. Official company website\n2. Crunchbase profile\n3. PitchBook data\n4. LinkedIn company page\n5. Recent news articles (last 6 months)\n6. GitHub repositories (if applicable)\n7. AngelList/Wellfound profiles\n8. CB Insights\n9. Twitter/X for recent activity\n\n## Required Output Fields\n\nProvide ONLY accurate, verified information. Use \"Not Found\" if data is unavailable.\n\n\n{\n  \"Entity_Name\": \"\",\n  \"Entity_Type\": \"Product / Company / Protocol / DAO / Other\",\n  \"Operating_Company_Name\": \"\",\n  \"Company_Status\": \"Active / Inactive / Acquired / Shutdown\",\n  \n  \"FIRMOGRAPHIC_DATA\": {\n    \"Headquarters_Location\": \"City, State/Province, Country\",\n    \"Additional_Offices\": [\"Location 1\", \"Location 2\"],\n    \"Founded_Year\": \"\",\n    \"Employee_Count\": \"\",\n    \"Employee_Count_Range\": \"1-10 / 11-50 / 51-200 / 201-500 / 500+\",\n    \"Company_Size_Category\": \"Startup / SMB / Mid-Market / Enterprise\"\n  },\n  \n  \"FINANCIAL_DATA\": {\n    \"Reported_Annual_Revenue\": \"\",\n    \"Revenue_Range\": \"<$1M / $1M-$10M / $10M-$50M / $50M-$100M / $100M+\",\n    \"Total_Funding_Raised\": \"\",\n    \"Last_Funding_Round_Type\": \"Pre-Seed / Seed / Series A/B/C / ICO / Token Sale / Grant / Other\",\n    \"Last_Funding_Round_Date\": \"\",\n    \"Last_Funding_Round_Amount\": \"\",\n    \"Lead_Investors\": [\"Investor 1\", \"Investor 2\"],\n    \"Valuation\": \"\",\n    \"Funding_Stage\": \"Bootstrapped / Early Stage / Growth Stage / Mature\"\n  },\n  \n  \"BLOCKCHAIN_WEB3_PROFILE\": {\n    \"Primary_Blockchain_Focus\": \"DeFi / NFT / Gaming / Infrastructure / Enterprise / Exchange / Wallet / Other\",\n    \"Blockchain_Networks_Used\": [\"Ethereum\", \"Polygon\", \"Solana\", \"BSC\", \"Other\"],\n    \"Has_Native_Token\": \"Yes / No\",\n    \"Token_Name_Ticker\": \"\",\n    \"Smart_Contracts_Deployed\": \"Yes / No / Not Found\",\n    \"DApp_Available\": \"Yes / No / Not Found\",\n    \"Web3_Maturity\": \"Idea Stage / MVP / Testnet / Mainnet / Established\"\n  },\n  \n  \"TECHNOLOGY_STACK\": {\n    \"Technology_Stack_Visible\": \"Yes / No / Partial\",\n    \"Programming_Languages\": [\"Solidity\", \"Rust\", \"JavaScript\", \"Other\"],\n    \"Frameworks_Platforms\": [],\n    \"Open_Source_Presence\": \"Yes / No / Not Found\",\n    \"GitHub_Stars\": \"\",\n    \"Technical_Documentation_Quality\": \"Poor / Fair / Good / Excellent / Not Found\"\n  },\n  \n  \"MARKET_PRESENCE\": {\n    \"Website_Quality\": \"Poor / Fair / Good / Excellent\",\n    \"Social_Media_Activity\": \"Low / Medium / High\",\n    \"Twitter_Followers\": \"\",\n    \"Discord_Community_Size\": \"\",\n    \"Telegram_Community_Size\": \"\",\n    \"Recent_News_Mentions\": \"Yes / No\",\n    \"Media_Coverage_Quality\": \"Low / Medium / High / None\",\n    \"Industry_Awards_Recognition\": []\n  },\n  \n  \"COMPETITIVE_INTELLIGENCE\": {\n    \"Main_Competitors\": [\"Competitor 1\", \"Competitor 2\"],\n    \"Market_Position\": \"Leader / Challenger / Niche Player / Emerging\",\n    \"Unique_Value_Proposition\": \"\",\n    \"Competitive_Advantages\": []\n  },\n  \n  \"DECISION_MAKER_SIGNALS\": {\n    \"CEO_Founder_Name\": \"\",\n    \"CTO_Tech_Lead_Name\": \"\",\n    \"LinkedIn_Decision_Makers_Found\": \"Yes / No\",\n    \"Team_Background\": \"Technical / Business / Mixed\",\n    \"Previous_Exits_Experience\": \"Yes / No / Not Found\"\n  },\n  \n  \"BUYING_SIGNALS\": {\n    \"Recently_Raised_Funding\": \"Yes / No\",\n    \"Job_Postings_For_Developers\": \"Yes / No\",\n    \"Recent_Product_Launch\": \"Yes / No\",\n    \"Expansion_Indicators\": \"Yes / No\",\n    \"Technology_Migration_Signals\": \"Yes / No\",\n    \"Partnership_Announcements\": \"Yes / No\"\n  },\n  \n  \"PAIN_POINTS_NEEDS\": {\n    \"Likely_Technical_Needs\": [\"Smart Contract Development\", \"Blockchain Integration\", \"Security Audit\", \"Other\"],\n    \"Product_Gaps_Identified\": [],\n    \"Scalability_Challenges_Visible\": \"Yes / No / Not Found\",\n    \"Security_Incident_History\": \"Yes / No / Not Found\"\n  },\n  \n  \"ENGAGEMENT_READINESS\": {\n    \"Website_Has_Contact_Form\": \"Yes / No\",\n    \"Partnership_Page_Available\": \"Yes / No\",\n    \"Career_Page_Active\": \"Yes / No\",\n    \"Email_Format_Pattern\": \"\",\n    \"Response_Time_Estimate\": \"Fast / Medium / Slow / Unknown\"\n  },\n  \n  \"RWALTZ_RELEVANCE_SCORE\": {\n    \"Blockchain_Alignment\": \"High / Medium / Low\",\n    \"Service_Match\": [\"Exchange Development\", \"NFT Marketplace\", \"Smart Contracts\", \"Token Development\", \"DeFi\", \"Other\"],\n    \"Budget_Indicator\": \"High / Medium / Low / Unknown\",\n    \"Project_Complexity\": \"Simple / Medium / Complex / Enterprise\",\n    \"Timeline_Urgency\": \"Immediate / Short-term / Long-term / Unknown\"\n  },\n  \n  \"FINAL_QUALIFICATION\": {\n    \"Overall_Lead_Score\": \"0-100\",\n    \"Potential_Client_Category\": \"HIGH POTENTIAL / MEDIUM POTENTIAL / LOW POTENTIAL / NOT QUALIFIED\",\n    \"Recommended_Services\": [],\n    \"Engagement_Strategy\": \"Direct Outreach / Nurture / Monitor / Disqualify\",\n    \"Priority_Level\": \"Hot / Warm / Cold\",\n    \"Estimated_Deal_Size\": \"<$50K / $50K-$100K / $100K-$500K / $500K+\",\n    \"Key_Decision_Factors\": [],\n    \"Risk_Factors\": [],\n    \"Next_Steps\": \"\"\n  },\n  \n  \"DATA_QUALITY\": {\n    \"Information_Completeness\": \"Complete / Partial / Limited\",\n    \"Data_Sources_Used\": [],\n    \"Last_Verified_Date\": \"YYYY-MM-DD\",\n    \"Confidence_Level\": \"High / Medium / Low\"\n  }\n}\n\n\n## Qualification Criteria for \"HIGH POTENTIAL CLIENT\"\n\nA lead qualifies as HIGH POTENTIAL if it meets 4+ of these criteria:\n1. Active blockchain/Web3 company with funding in last 18 months\n2. Employee count 20-500 (sweet spot for outsourcing)\n3. Recent product launch or expansion signals\n4. Technology stack includes blockchain development\n5. Job postings for blockchain developers\n6. Funding stage: Seed to Series B (highest need for dev partners)\n7. Geographic presence in USA, Europe, or emerging Web3 hubs\n8. Clear technical gaps that match RWaltz services\n9. Active community and social media presence\n10. Enterprise clients or B2B focus (higher budgets)\n\n## Instructions\n1. Search comprehensively across all listed sources\n2. Verify information from multiple sources when possible\n3. Mark uncertain data with confidence level\n4. Provide specific, actionable insights\n5. Use \"Not Found\" rather than guessing\n6. Include source URLs in Data_Sources_Used field\n7. Focus on signals indicating active development needs\n8. Prioritize recent data (last 12 months)\n\n## Output Format\nReturn ONLY the JSON object with no additional text, explanations, or markdown formatting."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -1168
+      ],
+      "id": "4670b545-234c-4a4e-9b9b-781a3d7023c9",
+      "name": "Message a model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "GKvPquRmeHjJpL5p",
+          "name": "lead_qualifying"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "=models/gemini-2.5-pro",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=# Lead Qualification Prompt for RWaltz\n\n## Context\nRWaltz is a blockchain and Web3 development company specializing in:\n- Cryptocurrency Exchange Development\n- NFT Marketplace Development\n- Smart Contract Development\n- DeFi Solutions\n- Token Development\n- DApps Development\n- Blockchain Consulting\n- Web3 Integration\n\n## Task\nFor the entity \"{{ $json['Company / Product Name'] }}\" with website \"{{ $json.Website }}\", perform comprehensive research and provide structured qualification data. \n\nSearch comprehensively across all sources not limited to the listed ones: \n1. Official company website\n2. Crunchbase profile\n3. PitchBook data\n4. LinkedIn company page\n5. Recent news articles (last 6 months)\n6. GitHub repositories (if applicable)\n7. AngelList/Wellfound profiles\n8. CB Insights\n9. Twitter/X for recent activity\n\n## Required Output Fields\n\nProvide ONLY accurate, verified information. Use \"Not Found\" if data is unavailable.\n\n```json\n{\n  \"Entity_Name\": \"\",\n  \"Entity_Type\": \"Product / Company / Protocol / DAO / Other\",\n  \"Operating_Company_Name\": \"\",\n  \"Company_Status\": \"Active / Inactive / Acquired / Shutdown\",\n  \n  \"FIRMOGRAPHIC_DATA\": {\n    \"Headquarters_Location\": \"City, State/Province, Country\",\n    \"Additional_Offices\": [\"Location 1\", \"Location 2\"],\n    \"Founded_Year\": \"\",\n    \"Employee_Count\": \"\",\n    \"Employee_Count_Range\": \"1-10 / 11-50 / 51-200 / 201-500 / 500+\",\n    \"Company_Size_Category\": \"Startup / SMB / Mid-Market / Enterprise\"\n  },\n  \n  \"FINANCIAL_DATA\": {\n    \"Reported_Annual_Revenue\": \"\",\n    \"Revenue_Range\": \"<$1M / $1M-$10M / $10M-$50M / $50M-$100M / $100M+\",\n    \"Total_Funding_Raised\": \"\",\n    \"Last_Funding_Round_Type\": \"Pre-Seed / Seed / Series A/B/C / ICO / Token Sale / Grant / Other\",\n    \"Last_Funding_Round_Date\": \"\",\n    \"Last_Funding_Round_Amount\": \"\",\n    \"Lead_Investors\": [\"Investor 1\", \"Investor 2\"],\n    \"Valuation\": \"\",\n    \"Funding_Stage\": \"Bootstrapped / Early Stage / Growth Stage / Mature\"\n  },\n  \n  \"BLOCKCHAIN_WEB3_PROFILE\": {\n    \"Primary_Blockchain_Focus\": \"DeFi / NFT / Gaming / Infrastructure / Enterprise / Exchange / Wallet / Other\",\n    \"Blockchain_Networks_Used\": [\"Ethereum\", \"Polygon\", \"Solana\", \"BSC\", \"Other\"],\n    \"Has_Native_Token\": \"Yes / No\",\n    \"Token_Name_Ticker\": \"\",\n    \"Smart_Contracts_Deployed\": \"Yes / No / Not Found\",\n    \"DApp_Available\": \"Yes / No / Not Found\",\n    \"Web3_Maturity\": \"Idea Stage / MVP / Testnet / Mainnet / Established\"\n  },\n  \n  \"TECHNOLOGY_STACK\": {\n    \"Technology_Stack_Visible\": \"Yes / No / Partial\",\n    \"Programming_Languages\": [\"Solidity\", \"Rust\", \"JavaScript\", \"Other\"],\n    \"Frameworks_Platforms\": [],\n    \"Open_Source_Presence\": \"Yes / No / Not Found\",\n    \"GitHub_Stars\": \"\",\n    \"Technical_Documentation_Quality\": \"Poor / Fair / Good / Excellent / Not Found\"\n  },\n  \n  \"MARKET_PRESENCE\": {\n    \"Website_Quality\": \"Poor / Fair / Good / Excellent\",\n    \"Social_Media_Activity\": \"Low / Medium / High\",\n    \"Twitter_Followers\": \"\",\n    \"Discord_Community_Size\": \"\",\n    \"Telegram_Community_Size\": \"\",\n    \"Recent_News_Mentions\": \"Yes / No\",\n    \"Media_Coverage_Quality\": \"Low / Medium / High / None\",\n    \"Industry_Awards_Recognition\": []\n  },\n  \n  \"COMPETITIVE_INTELLIGENCE\": {\n    \"Main_Competitors\": [\"Competitor 1\", \"Competitor 2\"],\n    \"Market_Position\": \"Leader / Challenger / Niche Player / Emerging\",\n    \"Unique_Value_Proposition\": \"\",\n    \"Competitive_Advantages\": []\n  },\n  \n  \"DECISION_MAKER_SIGNALS\": {\n    \"CEO_Founder_Name\": \"\",\n    \"CTO_Tech_Lead_Name\": \"\",\n    \"LinkedIn_Decision_Makers_Found\": \"Yes / No\",\n    \"Team_Background\": \"Technical / Business / Mixed\",\n    \"Previous_Exits_Experience\": \"Yes / No / Not Found\"\n  },\n  \n  \"BUYING_SIGNALS\": {\n    \"Recently_Raised_Funding\": \"Yes / No\",\n    \"Job_Postings_For_Developers\": \"Yes / No\",\n    \"Recent_Product_Launch\": \"Yes / No\",\n    \"Expansion_Indicators\": \"Yes / No\",\n    \"Technology_Migration_Signals\": \"Yes / No\",\n    \"Partnership_Announcements\": \"Yes / No\"\n  },\n  \n  \"PAIN_POINTS_NEEDS\": {\n    \"Likely_Technical_Needs\": [\"Smart Contract Development\", \"Blockchain Integration\", \"Security Audit\", \"Other\"],\n    \"Product_Gaps_Identified\": [],\n    \"Scalability_Challenges_Visible\": \"Yes / No / Not Found\",\n    \"Security_Incident_History\": \"Yes / No / Not Found\"\n  },\n  \n  \"ENGAGEMENT_READINESS\": {\n    \"Website_Has_Contact_Form\": \"Yes / No\",\n    \"Partnership_Page_Available\": \"Yes / No\",\n    \"Career_Page_Active\": \"Yes / No\",\n    \"Email_Format_Pattern\": \"\",\n    \"Response_Time_Estimate\": \"Fast / Medium / Slow / Unknown\"\n  },\n  \n  \"RWALTZ_RELEVANCE_SCORE\": {\n    \"Blockchain_Alignment\": \"High / Medium / Low\",\n    \"Service_Match\": [\"Exchange Development\", \"NFT Marketplace\", \"Smart Contracts\", \"Token Development\", \"DeFi\", \"Other\"],\n    \"Budget_Indicator\": \"High / Medium / Low / Unknown\",\n    \"Project_Complexity\": \"Simple / Medium / Complex / Enterprise\",\n    \"Timeline_Urgency\": \"Immediate / Short-term / Long-term / Unknown\"\n  },\n  \n  \"FINAL_QUALIFICATION\": {\n    \"Overall_Lead_Score\": \"0-100\",\n    \"Potential_Client_Category\": \"HIGH POTENTIAL / MEDIUM POTENTIAL / LOW POTENTIAL / NOT QUALIFIED\",\n    \"Recommended_Services\": [],\n    \"Engagement_Strategy\": \"Direct Outreach / Nurture / Monitor / Disqualify\",\n    \"Priority_Level\": \"Hot / Warm / Cold\",\n    \"Estimated_Deal_Size\": \"<$50K / $50K-$100K / $100K-$500K / $500K+\",\n    \"Key_Decision_Factors\": [],\n    \"Risk_Factors\": [],\n    \"Next_Steps\": \"\"\n  },\n  \n  \"DATA_QUALITY\": {\n    \"Information_Completeness\": \"Complete / Partial / Limited\",\n    \"Data_Sources_Used\": [],\n    \"Last_Verified_Date\": \"YYYY-MM-DD\",\n    \"Confidence_Level\": \"High / Medium / Low\"\n  }\n}\n```\n\n## Qualification Criteria for \"HIGH POTENTIAL CLIENT\"\n\nA lead qualifies as HIGH POTENTIAL if it meets 4+ of these criteria:\n1. Active blockchain/Web3 company with funding in last 18 months\n2. Employee count 20-500 (sweet spot for outsourcing)\n3. Recent product launch or expansion signals\n4. Technology stack includes blockchain development\n5. Job postings for blockchain developers\n6. Funding stage: Seed to Series B (highest need for dev partners)\n7. Geographic presence in USA, Europe, or emerging Web3 hubs\n8. Clear technical gaps that match RWaltz services\n9. Active community and social media presence\n10. Enterprise clients or B2B focus (higher budgets)\n\n## Instructions\n1. Search comprehensively across all listed sources\n2. Verify information from multiple sources when possible\n3. Mark uncertain data with confidence level\n4. Provide specific, actionable insights\n5. Use \"Not Found\" rather than guessing\n6. Include source URLs in Data_Sources_Used field\n7. Focus on signals indicating active development needs\n8. Prioritize recent data (last 12 months)\n\n## Output Format\nReturn ONLY the JSON object with no additional text, explanations, or markdown formatting."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        416
+      ],
+      "id": "1253ca28-f7a9-42ef-bb78-7273bc4e3358",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "pSnCvUoHJlVJiQvL",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        384
+      ],
+      "id": "74627342-eec3-4495-8286-f423201b55bd",
+      "name": "Wait",
+      "webhookId": "1658c8d4-b65f-48a1-b7fa-625334ecad1e"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the JSON from Claude's text response\nconst claudeOutput = $input.first().json;\n\n// Access the nested structure correctly for Claude\nconst textContent = claudeOutput.content[0].text;\n\n// Remove the markdown code block markers\nlet jsonString = textContent.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n\n// Check if JSON is truncated and try to fix it\nif (!jsonString.endsWith('}')) {\n  // Find the last complete field before truncation\n  const lastCompleteField = jsonString.lastIndexOf('\",');\n  if (lastCompleteField > 0) {\n    jsonString = jsonString.substring(0, lastCompleteField + 1);\n    \n    // Count open braces to close them properly\n    const openBraces = (jsonString.match(/{/g) || []).length;\n    const closeBraces = (jsonString.match(/}/g) || []).length;\n    const bracesToAdd = openBraces - closeBraces;\n    \n    // Add missing closing braces\n    jsonString += '\\n' + '}'.repeat(bracesToAdd);\n  }\n}\n\ntry {\n  // Parse the JSON\n  const parsedData = JSON.parse(jsonString);\n  \n  return [{\n    json: parsedData\n  }];\n} catch (error) {\n  // If parsing still fails, return what we have\n  return [{\n    json: {\n      error: \"JSON parsing failed\",\n      raw_text: textContent.substring(0, 500) // First 500 chars for debugging\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -1168
+      ],
+      "id": "354f50f8-b2ef-4fef-9a5d-47a12d332c07",
+      "name": "Claude"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the raw Gemini output\nconst geminiOutput = $input.first().json;\n\n// Safely extract the text field from nested structure\nconst rawText = geminiOutput.content?.parts?.[0]?.text;\n\nif (!rawText) {\n  return [{\n    json: {\n      error: \"No valid text field found in Gemini output\",\n      raw_output: geminiOutput\n    }\n  }];\n}\n\ntry {\n  // Remove markdown fences (```json ... ```) if present\n  const cleaned = rawText\n    .replace(/```json/gi, \"\")\n    .replace(/```/g, \"\")\n    .trim();\n\n  // Parse the JSON\n  const parsed = JSON.parse(cleaned);\n\n  return [{\n    json: parsed\n  }];\n\n} catch (err) {\n  return [{\n    json: {\n      error: \"Gemini JSON parsing failed\",\n      raw_text: rawText,\n      details: err.message\n    }\n  }];\n}\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        416
+      ],
+      "id": "10191397-3d6c-4cbb-950a-d708219d23c4",
+      "name": "Gemini"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "42d6ea87-68c1-4189-a9ce-c602beaec717",
+              "leftValue": "={{ $json.numericLeadScore }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        416
+      ],
+      "id": "2e8ac3e0-ed6b-44ac-b928-bcd1f4bf7bfe",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the first input item\nconst item = $input.first();\n\n// Safely get the lead score value\nconst leadScore = item.json.FinalQualification?.Overall_Lead_Score || \"0\";\n\n// Convert it to a number\nconst numericLeadScore = Number(leadScore);\n\n// Add it back into the item (so next node can use it)\nitem.json.numericLeadScore = numericLeadScore;\n\n// Return the result in correct n8n format\nreturn [item];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        416
+      ],
+      "id": "c752cabd-eb60-440d-a219-0ea533e039c4",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "content": "This is a trigger to run the workflow\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        256
+      ],
+      "id": "df10f0eb-6795-4c93-80e1-f75e8af02f0d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "This is the main sheet get the rows or the company name and the website to get the all the details of the companies \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        256
+      ],
+      "id": "5dabfc7c-d9df-460a-b52a-f6d4b2190f77",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Split in batches each company it passes\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        256
+      ],
+      "id": "fa7b386d-5e91-49a0-82e9-01eda8f91c4d",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "This node fetches all the information of the company what ever we have given in the prompt This is google gemini node it is good for the real time updates \n",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        256
+      ],
+      "id": "cfc3453f-f310-4e62-a9d1-7828cb28bebc",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "This node is for the from the previous node we will get the raw data so this node converts into the json form\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        16,
+        256
+      ],
+      "id": "e8c23e9f-2eb0-4579-8863-a40992a6cfb2",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "In this node it updates the values of the particular nodes for the particular company \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        256
+      ],
+      "id": "f15a73be-3aec-4302-8b8d-e3b41f3f6167",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "This is a code node it gets the particular company score from the previous nodes \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        432,
+        256
+      ],
+      "id": "d6550848-f128-4c96-9209-155f5268c277",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "This is a condition the condition is weather a company profile score is equal to 80 or greater than 80 to tell weather it is a qualified company or not \n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        256
+      ],
+      "id": "d2336a11-d146-4fbf-a02e-4d990bf62e4e",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "This nodes updates as qualified if the previous node is true\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        64
+      ],
+      "id": "1be73937-6541-476a-9054-ef3d6925fa40",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "This nodes updates as Non - Qualified if the previous node is False \n\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        416
+      ],
+      "id": "3a355ee6-25b5-4bc8-a88e-a18e1825eb1c",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "This is a wait node because some times it is getting the api error of the google sheet\n\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        224
+      ],
+      "id": "04ea2217-eb00-4ba2-8e85-c9af066d7636",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        432
+      ],
+      "typeVersion": 1,
+      "id": "8386d49d-676e-4404-8e4e-af676be97561",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "This node fetches all the information of the company what ever we have given in the prompt This antropic (Claude Node) to get all the details of the particular company it is not that much updated compared to google gemini and next node is to extract the raw data from the previous node of the claude output \n",
+        "height": 368,
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        -1344
+      ],
+      "id": "c25ff277-7e19-4cb7-b3f5-2bfa2b1cabae",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "New"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -672,
+        400
+      ],
+      "id": "715c9161-9429-48f0-ba8d-2aba31da1b47",
+      "name": "[Master_Leads]-Rwaltz-Final",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Loop Over Items').item.json.row_number }}",
+            "entity_name": "={{ $json.Entity_Name }}",
+            "entity_type": "={{ $json.Entity_Type }}",
+            "operating_company": "={{ $json.Operating_Company_Name }}",
+            "ComapanyStatus": "={{ $json.Company_Status }}",
+            "LocationData": "={{ $json.FIRMOGRAPHIC_DATA }}",
+            "FoundedYear": "={{ $json.FIRMOGRAPHIC_DATA.Founded_Year }}",
+            "Employee_count": "={{ $json.FIRMOGRAPHIC_DATA.Employee_Count }}",
+            "ReportedAnnualRevenue": "={{ $json.FINANCIAL_DATA.Reported_Annual_Revenue }}",
+            "Revenue_Range": "={{ $json.FINANCIAL_DATA.Revenue_Range }}",
+            "TotalFundingRaised": "={{ $json.FINANCIAL_DATA.Total_Funding_Raised }}",
+            "LastFundingRoundType": "={{ $json.FINANCIAL_DATA.Last_Funding_Round_Type }}",
+            "LastFundingRoundDate": "={{ $json.FINANCIAL_DATA.Last_Funding_Round_Date }}",
+            "LastFundingRoundAmount": "={{ $json.FINANCIAL_DATA.Last_Funding_Round_Amount }}",
+            "LeadInvestors": "={{ $json.FINANCIAL_DATA.Lead_Investors }}",
+            "Valuation": "={{ $json.FINANCIAL_DATA.Valuation }}",
+            "FundingStage": "={{ $json.FINANCIAL_DATA.Funding_Stage }}",
+            "BlockchainWeb3Profile": "={{ $json.BLOCKCHAIN_WEB3_PROFILE }}",
+            "BlockChainNetworkUsed": "={{ $json.BLOCKCHAIN_WEB3_PROFILE.Blockchain_Networks_Used }}",
+            "Compititive Intelligence": "={{ $json.COMPETITIVE_INTELLIGENCE }}",
+            "FinancialData": "={{ $json.FINANCIAL_DATA }}",
+            "BlockChainWeb3Profile": "={{ $json.BLOCKCHAIN_WEB3_PROFILE }}",
+            "TechnologyStack": "={{ $json.TECHNOLOGY_STACK }}",
+            "MarketPresence": "={{ $json.MARKET_PRESENCE }}",
+            "DecisionMakerSignals": "={{ $json.DECISION_MAKER_SIGNALS }}",
+            "BuyingSignals": "={{ $json.BUYING_SIGNALS }}",
+            "PainPointNeeds": "={{ $json.PAIN_POINTS_NEEDS }}",
+            "EnagagementRediness": "={{ $json.ENGAGEMENT_READINESS }}",
+            "PotentialClient": "={{ $json.RWALTZ_RELEVANCE_SCORE }}",
+            "FinalQualification": "={{ $json.FINAL_QUALIFICATION }}",
+            "DataQuality": "={{ $json.DATA_QUALITY }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company / Product Name",
+              "displayName": "Company / Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "entity_type",
+              "displayName": "entity_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "operating_company",
+              "displayName": "operating_company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ComapanyStatus",
+              "displayName": "ComapanyStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LocationData",
+              "displayName": "LocationData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FoundedYear",
+              "displayName": "FoundedYear",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Employee_count",
+              "displayName": "Employee_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ReportedAnnualRevenue",
+              "displayName": "ReportedAnnualRevenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Revenue_Range",
+              "displayName": "Revenue_Range",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TotalFundingRaised",
+              "displayName": "TotalFundingRaised",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LastFundingRoundType",
+              "displayName": "LastFundingRoundType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LastFundingRoundDate",
+              "displayName": "LastFundingRoundDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LastFundingRoundAmount",
+              "displayName": "LastFundingRoundAmount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LeadInvestors",
+              "displayName": "LeadInvestors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Valuation",
+              "displayName": "Valuation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FundingStage",
+              "displayName": "FundingStage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BlockchainWeb3Profile",
+              "displayName": "BlockchainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BlockChainNetworkUsed",
+              "displayName": "BlockChainNetworkUsed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Compititive Intelligence",
+              "displayName": "Compititive Intelligence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FinancialData",
+              "displayName": "FinancialData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BlockChainWeb3Profile",
+              "displayName": "BlockChainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TechnologyStack",
+              "displayName": "TechnologyStack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "MarketPresence",
+              "displayName": "MarketPresence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DecisionMakerSignals",
+              "displayName": "DecisionMakerSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BuyingSignals",
+              "displayName": "BuyingSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PainPointNeeds",
+              "displayName": "PainPointNeeds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EnagagementRediness",
+              "displayName": "EnagagementRediness",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PotentialClient",
+              "displayName": "PotentialClient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FinalQualification",
+              "displayName": "FinalQualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DataQuality",
+              "displayName": "DataQuality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        416
+      ],
+      "id": "5bdfbbd7-980c-4596-948f-194f309ad0d5",
+      "name": "[Master_Leads]-Rwaltz-Final1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('[Master_Leads]-Rwaltz-Final').item.json.row_number }}",
+            "Qualification": "Qualified",
+            "Status": "Gemini Fetched Oct - 6"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company / Product Name",
+              "displayName": "Company / Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "operating_company",
+              "displayName": "operating_company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ComapanyStatus",
+              "displayName": "ComapanyStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LocationData",
+              "displayName": "LocationData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FoundedYear",
+              "displayName": "FoundedYear",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Employee_count",
+              "displayName": "Employee_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ReportedAnnualRevenue",
+              "displayName": "ReportedAnnualRevenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Revenue_Range",
+              "displayName": "Revenue_Range",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TotalFundingRaised",
+              "displayName": "TotalFundingRaised",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundType",
+              "displayName": "LastFundingRoundType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundDate",
+              "displayName": "LastFundingRoundDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundAmount",
+              "displayName": "LastFundingRoundAmount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LeadInvestors",
+              "displayName": "LeadInvestors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Valuation",
+              "displayName": "Valuation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FundingStage",
+              "displayName": "FundingStage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockchainWeb3Profile",
+              "displayName": "BlockchainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainNetworkUsed",
+              "displayName": "BlockChainNetworkUsed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Compititive Intelligence",
+              "displayName": "Compititive Intelligence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinancialData",
+              "displayName": "FinancialData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainWeb3Profile",
+              "displayName": "BlockChainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TechnologyStack",
+              "displayName": "TechnologyStack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MarketPresence",
+              "displayName": "MarketPresence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DecisionMakerSignals",
+              "displayName": "DecisionMakerSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BuyingSignals",
+              "displayName": "BuyingSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PainPointNeeds",
+              "displayName": "PainPointNeeds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "EnagagementRediness",
+              "displayName": "EnagagementRediness",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PotentialClient",
+              "displayName": "PotentialClient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinalQualification",
+              "displayName": "FinalQualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DataQuality",
+              "displayName": "DataQuality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qualification",
+              "displayName": "Qualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company URL",
+              "displayName": "company URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company URL",
+              "displayName": "company URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        224
+      ],
+      "id": "6e5f6a08-ac90-4abd-afee-1bbe42f86b92",
+      "name": "[Master_Leads]-Rwaltz-Final2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('[Master_Leads]-Rwaltz-Final').item.json.row_number }}",
+            "Qualification": "Not Qualified",
+            "Status": "Gemini Fetched Oct - 6"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Company / Product Name",
+              "displayName": "Company / Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "entity_name",
+              "displayName": "entity_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "operating_company",
+              "displayName": "operating_company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ComapanyStatus",
+              "displayName": "ComapanyStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LocationData",
+              "displayName": "LocationData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FoundedYear",
+              "displayName": "FoundedYear",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Employee_count",
+              "displayName": "Employee_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ReportedAnnualRevenue",
+              "displayName": "ReportedAnnualRevenue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Revenue_Range",
+              "displayName": "Revenue_Range",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TotalFundingRaised",
+              "displayName": "TotalFundingRaised",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundType",
+              "displayName": "LastFundingRoundType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundDate",
+              "displayName": "LastFundingRoundDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LastFundingRoundAmount",
+              "displayName": "LastFundingRoundAmount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LeadInvestors",
+              "displayName": "LeadInvestors",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Valuation",
+              "displayName": "Valuation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FundingStage",
+              "displayName": "FundingStage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockchainWeb3Profile",
+              "displayName": "BlockchainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainNetworkUsed",
+              "displayName": "BlockChainNetworkUsed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Compititive Intelligence",
+              "displayName": "Compititive Intelligence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinancialData",
+              "displayName": "FinancialData",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BlockChainWeb3Profile",
+              "displayName": "BlockChainWeb3Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TechnologyStack",
+              "displayName": "TechnologyStack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MarketPresence",
+              "displayName": "MarketPresence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DecisionMakerSignals",
+              "displayName": "DecisionMakerSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "BuyingSignals",
+              "displayName": "BuyingSignals",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PainPointNeeds",
+              "displayName": "PainPointNeeds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "EnagagementRediness",
+              "displayName": "EnagagementRediness",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PotentialClient",
+              "displayName": "PotentialClient",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "FinalQualification",
+              "displayName": "FinalQualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DataQuality",
+              "displayName": "DataQuality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qualification",
+              "displayName": "Qualification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company URL",
+              "displayName": "company URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "company URL",
+              "displayName": "company URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        944,
+        608
+      ],
+      "id": "76c6efe1-3ec2-4a40-bd2d-3b52570c9c58",
+      "name": "[Master_Leads]-Rwaltz-Final3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "main": [
+        []
+      ]
+    },
+    "Gemini": {
+      "main": [
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final2": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final3": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "75800a5f-2a88-46fe-adae-95bc93e2b376",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13a8484053b454499ede8ae7c52e74b26aa815638adabb7716f232ce3bd63f58"
+  },
+  "id": "OQFEgVo2IU0R4THa",
+  "tags": []
+}

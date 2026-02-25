@@ -1,0 +1,487 @@
+{
+  "name": "Rwaltz Sales Navigator Employee Export",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -128
+      ],
+      "id": "f2d2f1dd-99fb-4cda-9fa5-9b3f8249d304",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "amount": 30,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        -128
+      ],
+      "id": "d0c1146a-411d-4015-b84f-813c14f07be7",
+      "name": "Wait",
+      "webhookId": "1b22b6d0-9afd-4d6d-b4c3-718d322616a8"
+    },
+    {
+      "parameters": {
+        "content": "This is a trigger to run the workflow\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -256
+      ],
+      "id": "773a0552-f2be-47f6-9b4b-2fc01a70c1bb",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "This is a node to get the linkedIn company urls we keep changing the filter here as we needed\n",
+        "height": 336,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -176,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "79e8d525-4a4a-4604-a6fc-f6642c15346b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "This node is for append all the Linkedin company urls to another temporary sheet which contains the linkedIn company urls according to our filter we set\n",
+        "height": 352,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        32,
+        -272
+      ],
+      "typeVersion": 1,
+      "id": "9f402fd9-b39a-452d-946b-3bfca96a5dab",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "This node is already predefined in the phantombuster this node is just to launch the phantom\nbasically this node scrapes the decision makers for the particular company we gave\n",
+        "height": 416,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -336
+      ],
+      "typeVersion": 1,
+      "id": "922aea80-7c01-4487-b7da-021c75838b52",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "This is a wait to to wait until that phantom run\n",
+        "height": 352,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        -272
+      ],
+      "typeVersion": 1,
+      "id": "706955e9-0580-46c6-b97e-e2de6bff4984",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "This node is to get the previous phantom output get all the output of the previous phantom basically gets all the decision makers from list of company linkedin urls we gave\n",
+        "height": 352,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        656,
+        -288
+      ],
+      "typeVersion": 1,
+      "id": "d793c796-5b93-47c8-96d1-8c0a297de68e",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "This node is to update or append the outputs of the particular decision makers into the decision makers sheet\n",
+        "height": 352,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        -288
+      ],
+      "typeVersion": 1,
+      "id": "9aeebede-1bc3-4703-91fd-86ca68008ac9",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI",
+          "mode": "list",
+          "cachedResultName": "[Master_Leads]-Rwaltz-Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sXSCRwlMlf_fRzPbxFZUoShIK3h2pR7v-K2o5HQiovI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "Gemini Fetched Oct - 6"
+            },
+            {
+              "lookupColumn": "Qualification",
+              "lookupValue": "Qualified"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        -128
+      ],
+      "id": "8777b119-7e71-4073-871f-c7ffbb94917f",
+      "name": "[Master_Leads]-Rwaltz-Final",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cwwoDjVg1nD0I9epJCvpFFbyg5Tkz0B1ndPV28qGEi8",
+          "mode": "list",
+          "cachedResultName": "PhantomRWaltzCompanyLinkedinUrlsEmployeeExport",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cwwoDjVg1nD0I9epJCvpFFbyg5Tkz0B1ndPV28qGEi8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cwwoDjVg1nD0I9epJCvpFFbyg5Tkz0B1ndPV28qGEi8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "LinkedInCompanyUrl": "={{ $json['company URL'] }}"
+          },
+          "matchingColumns": [
+            "LinkedInCompanyUrl"
+          ],
+          "schema": [
+            {
+              "id": "LinkedInCompanyUrl",
+              "displayName": "LinkedInCompanyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -128
+      ],
+      "id": "81f0ca20-10ef-440e-8f51-e6dae5045e0f",
+      "name": "PhantomRWaltzCompanyLinkedinUrlsEmployeeExport",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "agentId": "7920344575785244",
+        "jsonParameters": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.phantombuster",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -128
+      ],
+      "id": "df1d46b6-07ec-40ed-9efa-57c7b3623e99",
+      "name": "Sales Nav Employees Export",
+      "executeOnce": true,
+      "credentials": {
+        "phantombusterApi": {
+          "id": "Rpc2Ex2jcbD4uw22",
+          "name": "Phantombuster account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getOutput",
+        "agentId": "7920344575785244",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.phantombuster",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -128
+      ],
+      "id": "fee5f365-c8b1-44f1-9cb3-e024c006e05a",
+      "name": "Sales Nav Employees export output",
+      "credentials": {
+        "phantombusterApi": {
+          "id": "Rpc2Ex2jcbD4uw22",
+          "name": "Phantombuster account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eAE0ZrVEoFCaTWkmcolRmviLStuYjWfe4fcWhGZ5JdE",
+          "mode": "list",
+          "cachedResultName": "[RWaltz_Final][Decision_Makers]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eAE0ZrVEoFCaTWkmcolRmviLStuYjWfe4fcWhGZ5JdE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 267200217,
+          "mode": "list",
+          "cachedResultName": "Decision_Makers_Final",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eAE0ZrVEoFCaTWkmcolRmviLStuYjWfe4fcWhGZ5JdE/edit#gid=267200217"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead Name": "={{ $json.fullName }}",
+            "Title_Description": "={{ $json.titleDescription }}",
+            "Company": "={{ $json.companyName }}",
+            "Lead Title": "={{ $json.title }}",
+            "linkedIn_Url": "={{ $json.defaultProfileUrl }}",
+            "Snippet": "={{ $json.summary }}",
+            "Connection Status": "New",
+            "LInkedinCompanyUrl": "={{ $json.query }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Title",
+              "displayName": "Lead Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedIn_Url",
+              "displayName": "linkedIn_Url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title_Description",
+              "displayName": "Title_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Connection Status",
+              "displayName": "Connection Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LInkedinCompanyUrl",
+              "displayName": "LInkedinCompanyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        -128
+      ],
+      "id": "8beb4246-9df3-4d32-a2fd-45afe011c5f3",
+      "name": "[RWaltz_Final][Decision_Makers]",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LfoBHICVS3XtmZcd",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "[Master_Leads]-Rwaltz-Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Sales Nav Employees export output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[Master_Leads]-Rwaltz-Final": {
+      "main": [
+        [
+          {
+            "node": "PhantomRWaltzCompanyLinkedinUrlsEmployeeExport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PhantomRWaltzCompanyLinkedinUrlsEmployeeExport": {
+      "main": [
+        [
+          {
+            "node": "Sales Nav Employees Export",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales Nav Employees Export": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales Nav Employees export output": {
+      "main": [
+        [
+          {
+            "node": "[RWaltz_Final][Decision_Makers]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "599910ea-8d1e-4393-8959-a906660f9a28",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13a8484053b454499ede8ae7c52e74b26aa815638adabb7716f232ce3bd63f58"
+  },
+  "id": "aWb4kEcheiryi0h2",
+  "tags": []
+}
